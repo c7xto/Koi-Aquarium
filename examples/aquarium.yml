@@ -21,12 +21,23 @@ jobs:
       - uses: c7xto/Koi-Aquarium@v1
         with:
           theme: japanese # japanese, planted, night, sunset, reef, dark
-          # name: Mochi
-          # colors: gold
-          # creatures: auto
-          # evolution: true
-          # streak-rewards: true
-          # sign: true
+
+          # Switches: change true or false
+          creatures: false      # snail, shrimp, turtle, jellyfish join as you grow
+          sign: false           # your total and streak
+          evolution: false      # fry, young, adult, elder, dragon
+          streak-rewards: false # sparkles, golden fins, glow
+          show-decor: true
+          show-rocks: true
+          show-plants: true
+          show-flowers: true
+          show-bubbles: true
+
+          # Optional: fill in between the quotes
+          name: ""              # name tag, up to 16 letters or numbers
+          colors: ""            # gold, kohaku, orange, black, blue, platinum, sakura, languages
+          dark-theme: ""        # second picture for dark mode, see the README
+          size: wide            # wide, banner, square
       - name: Commit if the picture changed
         run: |
           git add -- *.gif

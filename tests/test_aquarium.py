@@ -31,6 +31,13 @@ class Settings(unittest.TestCase):
     def test_creatures_unlock(self):
         self.assertEqual(state("--creatures", "auto", total=300)["creatures"], ["snail", "shrimp"])
 
+    def test_true_false_switches(self):
+        self.assertEqual(state("--creatures", "true", total=300)["creatures"], ["snail", "shrimp"])
+        self.assertEqual(state("--creatures", "false", total=9000)["creatures"], [])
+        self.assertEqual(state()["hidden"], set())
+        s = state("--show-plants", "false", "--show-bubbles=false", "--show-rocks", "true", "--hide", "decor")
+        self.assertEqual(s["hidden"], {"plants", "bubbles", "decor"})
+
     def test_bad_values_are_rejected(self):
         for args in (["--colors", "red"], ["--hide", "fish"], ["--milestones", "many"], ["--creatures", "shark"]):
             with self.assertRaises(SystemExit):

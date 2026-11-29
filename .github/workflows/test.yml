@@ -32,4 +32,5 @@ jobs:
           evolution: true
           streak-rewards: true
           sign: true
+          show-bubbles: false
       - run: test -s aquarium.gif && test -s aquarium-dark.gif

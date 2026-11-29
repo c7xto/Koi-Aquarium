@@ -60,6 +60,9 @@ def parse_choice(text, allowed, name):
 
 
 def creature_list(text, total):
+    # true/false switches: true means creatures join as you grow
+    text = (text or "").strip().lower()
+    text = {"true": "auto", "yes": "auto", "on": "auto", "false": "none", "no": "none", "off": "none"}.get(text, text)
     found = parse_choice(text, list(extras.CREATURES), "creatures")
     if "all" in found:
         return list(extras.CREATURES)
@@ -97,6 +100,7 @@ def state(options, total, yesterday, streak, languages):
             look["gold_fins"] = True
     length = round(length * {"wide": 1, "banner": .8, "square": .85}[options.size])
     hidden = parse_choice(options.hide, HIDEABLE, "hide")
+    hidden += [part for part in HIDEABLE if not getattr(options, "show_" + part)]
     return dict(length=length, fish=fish, look=look, reward=reward, stage=stage,
                 ms=options.speed or (80 if yesterday > 0 else 130),
                 hidden=set(HIDEABLE if "all" in hidden else hidden),
@@ -245,9 +249,11 @@ def parser():
     p.add_argument("--colors", default="", help=f"{', '.join(COLORS)}, languages, or #rrggbb,#rrggbb,#rrggbb")
     p.add_argument("--name", default="", help="name tag, up to 16 characters")
     p.add_argument("--hide", default="", help="any of " + ", ".join(HIDEABLE))
+    for part in HIDEABLE:
+        p.add_argument("--show-" + part, type=flag, nargs="?", const=True, default=True, help="true or false")
     p.add_argument("--milestones", default="500,2000", help="contributions at which another koi joins")
     p.add_argument("--max-fish", type=int, default=3, help="1 to 5")
-    p.add_argument("--creatures", default="none", help="none, auto, all, or any of " + ", ".join(extras.CREATURES))
+    p.add_argument("--creatures", default="none", help="true, false, none, auto, all, or any of " + ", ".join(extras.CREATURES))
     p.add_argument("--evolution", type=flag, nargs="?", const=True, default=False)
     p.add_argument("--streak-rewards", type=flag, nargs="?", const=True, default=False)
     p.add_argument("--sign", type=flag, nargs="?", const=True, default=False)

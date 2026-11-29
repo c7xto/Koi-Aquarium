@@ -15,7 +15,7 @@
 - Draws a koi swimming around plants, rocks and gravel, all in one pixel style.
 - Grows the koi from your contributions and speeds it up after an active day.
 - Redraws every night with a GitHub Action. No server and no keys.
-- Lets you change the theme, colours, scenery, creatures and size.
+- Lets you switch features on or off with `true` or `false`, and change the theme, colours and size.
 
 ## How it works
 
@@ -45,7 +45,7 @@ Create a **public** repository named exactly like your username, with a README. 
 ### Step 2. Add the workflow
 
 In that repository choose **Add file**, then **Create new file**. Name it
-`.github/workflows/aquarium.yml` and paste in [`examples/aquarium.yml`](examples/aquarium.yml). Commit it.
+`.github/workflows/aquarium.yml` and paste in [`examples/aquarium.yml`](examples/aquarium.yml). Change any switches you like, then commit it.
 
 ### Step 3. Show the picture
 
@@ -61,17 +61,20 @@ Open the **Actions** tab, choose **Aquarium**, then **Run workflow**. After a mi
 
 ## Make it yours
 
-Add settings under `with:` in your workflow:
+Your workflow file already lists the switches. Change `false` to `true` (or the other way) and commit.
+The picture is redrawn when you save.
 
 ```yaml
 - uses: c7xto/Koi-Aquarium@v1
   with:
     theme: night
+    creatures: true
+    sign: true
+    evolution: false
+    streak-rewards: true
+    show-bubbles: false
     name: Mochi
     colors: gold
-    creatures: auto
-    streak-rewards: true
-    sign: true
 ```
 
 <p align="center"><img src="assets/features.gif" alt="Name tag, creatures, stats sign and streak effects" width="640"></p>
@@ -93,9 +96,14 @@ Add settings under `with:` in your workflow:
 | `colors` | empty | kohaku, orange, gold, black, blue, platinum, sakura, languages, or #rrggbb,#rrggbb,#rrggbb |
 | `name` | empty | Name tag for your koi, up to 16 letters or numbers |
 | `hide` | empty | Any of decor, rocks, plants, flowers, bubbles |
+| `show-decor` | `true` | false leaves out the lantern, wreck or coral |
+| `show-rocks` | `true` | false leaves out the rocks |
+| `show-plants` | `true` | false leaves out the plants |
+| `show-flowers` | `true` | false leaves out the flowers and lily pads |
+| `show-bubbles` | `true` | false leaves out the bubbles |
 | `milestones` | `500,2000` | Contributions at which another koi joins |
 | `max-fish` | `3` | Most koi in the tank, 1 to 5 |
-| `creatures` | `none` | none, auto, all, or any of snail, shrimp, turtle, jellyfish |
+| `creatures` | `none` | true or false, or none, auto, all, or any of snail, shrimp, turtle, jellyfish |
 | `evolution` | `false` | true: fry, young, adult, elder, dragon |
 | `streak-rewards` | `false` | true: sparkles, golden fins and a glow for streaks |
 | `sign` | `false` | true: a sign with your total and streak |
@@ -151,7 +159,7 @@ Set `dark-theme: night` and use this in your README instead of the single image:
 | 7 | Golden fins |
 | 30 | A glow around your koi |
 
-### Creatures (`creatures: auto`)
+### Creatures (`creatures: true`)
 
 | Contributions | Joins your tank |
 |---|---|
